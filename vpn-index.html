@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="D'Arcy VPN — a genuinely fixed IP. Germany & Finland exits, one smart link. Plans from $5, paid in USDT." />
+    <link rel="icon" type="image/webp" href="assets/globe-mask.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <title>D'Arcy VPN</title>
+    <style>
+      :root {
+        --bg: #08080a;
+        --bg-soft: #0e0e11;
+        --card: #121216;
+        --card-2: #17171c;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-amber: rgba(245, 166, 35, 0.45);
+        --text: #f4f1ea;
+        --muted: #a9a49a;
+        --muted-2: #7d7a72;
+        --amber: #f5a623;
+        --amber-2: #ffc44d;
+        --on-amber: #1c1200;
+        --teal: #26a597;
+        --radius-lg: 22px;
+        --radius-md: 14px;
+        --font: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        --font-disp: "Space Grotesk", "Vazirmatn", system-ui, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0; background: var(--bg); color: var(--text);
+        font-family: var(--font); line-height: 1.7;
+        -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      .ltr { direction: ltr; unicode-bidi: embed; }
+
+      /* ---------- Header (small, like the trading site's mark) ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(8, 8, 10, 0.85);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 20px; }
+      .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; flex: none; }
+      .brand img.logo { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; }
+      .brand b { font-family: var(--font-disp); font-size: 0.98rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+      .brand b span { color: var(--amber); }
+      .header-side { display: flex; align-items: center; gap: 8px; }
+      .lang-toggle {
+        display: inline-flex; background: var(--card); border: 1px solid var(--line);
+        border-radius: 999px; padding: 3px; gap: 2px;
+      }
+      .lang-toggle button {
+        font-family: inherit; cursor: pointer; border: 0; background: transparent; color: var(--muted);
+        min-height: 36px; padding: 4px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 700;
+      }
+      .lang-toggle button[aria-pressed="true"] { background: var(--text); color: #0a0a0c; }
+      .header-cta {
+        display: none; align-items: center; gap: 7px;
+        min-height: 40px; padding: 6px 16px; border-radius: 999px; text-decoration: none;
+        font-weight: 800; font-size: 0.9rem; color: var(--on-amber);
+        background: linear-gradient(135deg, var(--amber-2), var(--amber));
+      }
+      .header-cta svg { width: 16px; height: 16px; }
+      @media (min-width: 560px) { .header-cta { display: inline-flex; } }
+
+      /* ---------- Hero (full-bleed poster opening) ---------- */
+      .hero { position: relative; text-align: center; padding: 0 0 64px; overflow: hidden; }
+      .hero-visual { position: relative; width: 100%; height: min(42.86vw, 80vh); overflow: hidden; }
+      .hero-visual img {
+        width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%;
+      }
+      .hero-visual::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background:
+          radial-gradient(115% 65% at 50% 42%, transparent 58%, rgba(8, 8, 10, 0.32) 100%),
+          linear-gradient(to bottom, transparent 78%, rgba(8, 8, 10, 0.45) 90%, var(--bg) 100%);
+      }
+      @media (max-width: 640px) {
+        .hero-visual { height: 118vw; }
+        .hero-visual img { object-position: 50% 50%; }
+      }
+      .hero-content { position: relative; z-index: 2; margin-top: clamp(-72px, -9vw, -34px); }
+      .hero-content::before {
+        content: ""; position: absolute; inset: -40px 0 auto; height: 340px; z-index: -1;
+        background: radial-gradient(720px 420px at 50% 30%, rgba(245, 166, 35, 0.08), transparent 65%);
+        pointer-events: none;
+      }
+      .status-line {
+        position: relative; font-family: var(--font-mono); direction: ltr;
+        font-size: 0.78rem; letter-spacing: 0.22em; color: var(--muted);
+        display: inline-flex; align-items: center; gap: 9px; margin: 6px 0 14px;
+      }
+      .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 10px rgba(46, 204, 113, 0.9); animation: pulse 2.2s ease-in-out infinite; flex: none; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+      .headline {
+        position: relative; font-family: var(--font-disp);
+        font-size: clamp(3.1rem, 12.5vw, 6.2rem); font-weight: 700;
+        letter-spacing: -0.01em; margin: 0 0 6px; line-height: 1.02;
+        text-transform: uppercase; text-shadow: 0 10px 44px rgba(0, 0, 0, 0.65);
+      }
+      .headline .line { display: block; }
+      .headline .line-amber { color: var(--amber); }
+      html[dir="rtl"] .headline { letter-spacing: 0; text-transform: none; line-height: 1.25; }
+      .tagline { position: relative; max-width: 520px; margin: 14px auto 30px; color: var(--muted); font-size: clamp(1rem, 3.4vw, 1.14rem); }
+      .hero-ctas { position: relative; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: stretch; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 54px; padding: 12px 28px; border-radius: 999px; text-decoration: none;
+        font-weight: 800; font-size: 1.02rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      }
+      .btn svg { width: 20px; height: 20px; flex: none; }
+      .btn-primary { color: var(--on-amber); background: linear-gradient(135deg, var(--amber-2), var(--amber)); box-shadow: 0 10px 30px rgba(245, 166, 35, 0.3); }
+      .btn-primary:hover { transform: translateY(-2px); }
+      .btn-ghost { color: var(--text); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); flex-direction: column; gap: 0; line-height: 1.4; padding: 8px 26px; }
+      .btn-ghost:hover { border-color: var(--line-amber); transform: translateY(-2px); }
+      .btn-ghost small { font-size: 0.76rem; font-weight: 500; color: var(--muted); font-family: var(--font-mono); letter-spacing: 0.06em; }
+      .btn-stack { flex-direction: column; gap: 1px; line-height: 1.35; padding: 10px 34px; }
+      .btn-stack .stack-top { display: inline-flex; align-items: center; gap: 9px; }
+      .btn-stack small { font-size: 0.76rem; font-weight: 600; opacity: 0.72; font-family: var(--font-mono); letter-spacing: 0.06em; }
+      .hero-points { position: relative; margin: 30px auto 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; color: var(--muted); font-size: 0.92rem; }
+      .hero-points li { display: inline-flex; align-items: center; gap: 7px; }
+      .hero-points svg { width: 15px; height: 15px; color: var(--amber); flex: none; }
+
+      .flags-line { margin: 22px auto 0; }
+      .flags-line span {
+        display: inline-block; padding: 9px 20px;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--muted); font-size: 0.98rem; font-weight: 600; letter-spacing: 0.04em;
+      }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 60px 0; }
+      section.block + section.block { border-top: 1px solid var(--line); }
+      .sec-head { text-align: center; margin-bottom: 32px; }
+      .sec-head h2 { font-size: clamp(1.45rem, 5vw, 2rem); font-weight: 900; margin: 0 0 6px; }
+      .sec-head p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+      /* ---------- Features ---------- */
+      .features { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .features { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 960px) { .features { grid-template-columns: repeat(4, 1fr); } }
+      .feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); }
+      .feat .ic { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: rgba(245, 166, 35, 0.12); border: 1px solid rgba(245, 166, 35, 0.25); margin-bottom: 12px; }
+      .feat .ic svg { width: 22px; height: 22px; color: var(--amber); }
+      .feat h3 { margin: 0 0 5px; font-size: 1.05rem; font-weight: 800; }
+      .feat p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+      /* Why section — compact variant (same cards, denser) */
+      section.block.why-compact { padding: 34px 0; }
+      .why-compact .sec-head { margin-bottom: 18px; }
+      .why-compact .features { gap: 10px; }
+      .why-compact .feat { padding: 14px 16px; }
+      .why-compact .feat .ic { width: 36px; height: 36px; border-radius: 11px; margin-bottom: 8px; }
+      .why-compact .feat .ic svg { width: 18px; height: 18px; }
+      .why-compact .feat h3 { margin: 0 0 3px; font-size: 1rem; }
+      .why-compact .feat p { font-size: 0.88rem; }
+
+      /* ---------- Countries (BIG) ---------- */
+      .countries { display: grid; gap: 16px; grid-template-columns: 1fr; }
+      @media (min-width: 760px) { .countries { grid-template-columns: 1fr 1fr; } }
+      .country {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+        padding: 30px 26px 24px; overflow: hidden; position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      }
+      .country .code { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.3em; color: var(--amber); }
+      .country .big {
+        font-family: var(--font-disp); font-weight: 700; direction: ltr;
+        font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.05; margin: 8px 0 4px; letter-spacing: 0.01em;
+      }
+      html[dir="rtl"] .country .big { letter-spacing: 0; }
+      .country p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .grow-line { text-align: center; color: var(--muted-2); font-size: 0.92rem; margin: 20px 0 0; }
+
+      /* ---------- Plans ---------- */
+      .duration-bar { text-align: center; margin-bottom: 30px; }
+      .duration-note { color: var(--muted); font-size: 0.94rem; margin: 0 0 14px; }
+      .duration-note b { color: var(--amber); font-weight: 800; }
+      .seg { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+      .seg button { font-family: inherit; cursor: pointer; border: 0; background: transparent; color: var(--muted); min-height: 44px; padding: 8px 18px; border-radius: 999px; font-size: 0.96rem; font-weight: 700; transition: background 0.15s ease, color 0.15s ease; }
+      .seg button[aria-pressed="true"] { background: linear-gradient(135deg, var(--amber-2), var(--amber)); color: var(--on-amber); }
+      .plan-seg { display: flex; gap: 4px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-bottom: 14px; }
+      .plan-seg button { flex: 1; font-family: inherit; cursor: pointer; border: 0; background: transparent; color: var(--muted); min-height: 40px; padding: 6px 10px; border-radius: 999px; font-size: 0.92rem; font-weight: 700; transition: background 0.15s ease, color 0.15s ease; }
+      .plan-seg button[aria-pressed="true"] { background: linear-gradient(135deg, var(--amber-2), var(--amber)); color: var(--on-amber); }
+      .plans { display: grid; gap: 20px; grid-template-columns: 1fr; align-items: start; }
+      @media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+      .plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 22px 22px; position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); }
+      .plan.featured { background: linear-gradient(180deg, #181410, var(--card) 42%); border-color: var(--line-amber); }
+      .plan-badge { position: absolute; top: -13px; inset-inline-start: 22px; background: linear-gradient(135deg, var(--amber-2), var(--amber)); color: var(--on-amber); font-weight: 800; font-size: 0.78rem; padding: 3px 14px; border-radius: 999px; }
+      .plan-chip { display: inline-block; background: rgba(245, 166, 35, 0.12); border: 1px solid rgba(245, 166, 35, 0.3); color: var(--amber-2); border-radius: 999px; padding: 2px 13px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
+      .plan h3 { margin: 0 0 2px; font-size: 1.55rem; font-weight: 900; }
+      .plan .tier-sub { margin: 0 0 18px; color: var(--muted); font-weight: 600; font-size: 0.94rem; }
+      .price-list { list-style: none; margin: 0 0 20px; padding: 0; }
+      .price-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px dashed rgba(255, 255, 255, 0.09); }
+      .price-list li:last-child { border-bottom: 0; }
+      .vol { font-weight: 700; font-size: 1rem; white-space: nowrap; }
+      .price { font-weight: 800; font-size: 1.05rem; white-space: nowrap; direction: ltr; }
+      .price .amount { color: var(--amber); font-size: 1.2rem; font-family: var(--font-disp); }
+      .period-label { margin: 0 0 6px; color: var(--muted-2); font-size: 0.82rem; font-weight: 600; }
+      .flat-price { display: flex; align-items: baseline; gap: 7px; margin: 4px 0 2px; direction: ltr; }
+      .flat-amount { font-family: var(--font-disp); font-size: 2.7rem; font-weight: 700; color: var(--amber); line-height: 1; }
+      .flat-per { color: var(--muted); font-weight: 600; font-size: 0.98rem; }
+      .allowance { margin: 0 0 16px; color: var(--text); font-weight: 700; font-size: 1rem; }
+      .allowance + .allowance { margin-top: -10px; }
+      .loc-note { color: var(--muted); font-size: 0.9rem; margin: 16px 0 0; text-align: center; }
+      .total-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 14px; margin: 0 0 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .total-box .t-label { color: var(--muted); font-size: 0.86rem; font-weight: 600; line-height: 1.45; }
+      .total-box .t-amount { font-family: var(--font-disp); font-weight: 700; font-size: 1.22rem; color: var(--amber); direction: ltr; white-space: nowrap; }
+      .plan .order-btn { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; width: 100%; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 0.98rem; transition: transform 0.15s ease, border-color 0.15s ease; }
+      .plan .order-btn svg { width: 18px; height: 18px; }
+      .plan.featured .order-btn { color: var(--on-amber); background: linear-gradient(135deg, var(--amber-2), var(--amber)); box-shadow: 0 8px 24px rgba(245, 166, 35, 0.3); }
+      .plan:not(.featured) .order-btn { color: var(--text); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
+      .plan .order-btn:hover { transform: translateY(-2px); }
+      .plan:not(.featured) .order-btn:hover { border-color: var(--line-amber); }
+
+      /* ---------- Payment strip ---------- */
+      .pay-strip { margin-top: 44px; background: linear-gradient(120deg, rgba(38, 174, 151, 0.14), rgba(245, 166, 35, 0.08) 60%, transparent); border: 1px solid rgba(38, 174, 151, 0.35); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
+      .pay-ic { width: 52px; height: 52px; border-radius: 50%; flex: none; background: var(--teal); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(38, 165, 151, 0.35); color: #fff; font-size: 1.55rem; font-weight: 900; line-height: 1; }
+      .pay-strip h3 { margin: 0 0 2px; font-size: 1.2rem; font-weight: 900; }
+      .pay-strip p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+      /* ---------- Steps ---------- */
+      .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .steps li { counter-increment: step; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 20px; display: flex; gap: 13px; align-items: flex-start; font-size: 0.96rem; color: var(--muted); }
+      .steps li::before { content: counter(step); flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(245, 166, 35, 0.14); border: 1px solid rgba(245, 166, 35, 0.35); color: var(--amber); font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; margin-top: 2px; font-family: var(--font-disp); }
+      html[lang="fa"] .steps li::before { content: counter(step, persian); font-family: var(--font); }
+      .steps b { color: var(--text); }
+      .warn { margin-top: 16px; border: 1px solid rgba(245, 166, 35, 0.5); background: rgba(245, 166, 35, 0.09); border-radius: var(--radius-lg); padding: 16px 20px; display: flex; gap: 13px; align-items: flex-start; }
+      .warn svg { width: 23px; height: 23px; color: var(--amber); flex: none; margin-top: 3px; }
+      .warn p { margin: 0; font-size: 0.98rem; }
+      .warn b { color: var(--amber-2); }
+      /* ---------- Apps & guides (compact cards + modal) ---------- */
+      .dev-grid { display: grid; gap: 20px; grid-template-columns: 1fr; align-items: start; }
+      @media (min-width: 640px) { .dev-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .dev-grid { grid-template-columns: repeat(4, 1fr); } }
+      .dev-grid.two { grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .dev-grid.two { grid-template-columns: repeat(2, 1fr); } }
+      .dev-grid.three { grid-template-columns: 1fr; }
+      @media (min-width: 768px) { .dev-grid.three { grid-template-columns: repeat(3, 1fr); } }
+      .plan.compact { padding: 24px 18px 18px; }
+      .plan.compact h3 { font-size: 1.28rem; }
+      .plan.compact .tier-sub { margin-bottom: 14px; font-size: 0.9rem; }
+      .plan.compact .order-btn { font-family: inherit; cursor: pointer; width: 100%; }
+      .plan.featured.compact .order-btn { border: 0; }
+      .g-body { color: var(--muted); font-size: 0.97rem; }
+      .g-body ol, .g-body ul { margin: 0 0 10px; padding-inline-start: 22px; }
+      .g-body li { margin-bottom: 8px; }
+      .g-body a { color: var(--amber-2); word-break: break-all; }
+      .g-body b { color: var(--text); }
+      .dl-block { margin-bottom: 18px; }
+      .dl-block .dl-main { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; width: 100%; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 0.98rem; color: var(--on-amber); background: linear-gradient(135deg, var(--amber-2), var(--amber)); box-shadow: 0 8px 24px rgba(245, 166, 35, 0.3); transition: transform 0.15s ease; }
+      .dl-block .dl-main:hover { transform: translateY(-2px); }
+      .dl-block .dl-alts { margin: 12px 0 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
+      .dl-block .dl-alts a { color: var(--amber-2); font-weight: 700; text-decoration: none; }
+      .dl-block .dl-alts a:hover { text-decoration: underline; }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.72); display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 28px 14px; }
+      .modal-backdrop.open { display: flex; }
+      .modal-box { background: linear-gradient(180deg, #181410, var(--card) 30%); border: 1px solid var(--line-amber); border-radius: var(--radius-lg); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); max-width: 640px; width: 100%; padding: 26px 22px 22px; position: relative; margin: auto 0; }
+      .modal-box h3 { margin: 0 0 16px; font-size: 1.3rem; font-weight: 900; padding-inline-end: 42px; }
+      .modal-close { position: absolute; top: 12px; inset-inline-end: 12px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--text); font-size: 1rem; cursor: pointer; font-family: inherit; line-height: 1; }
+      .modal-close:hover { border-color: var(--line-amber); color: var(--amber-2); }
+      body.modal-open { overflow: hidden; }
+
+      /* ---------- Final CTA + footer ---------- */
+      .final-cta { text-align: center; padding: 64px 0 8px; border-top: 1px solid var(--line); }
+      .final-cta h2 { margin: 0 0 8px; font-size: clamp(1.45rem, 5vw, 2rem); font-weight: 900; }
+      .final-cta p { margin: 0 auto 24px; color: var(--muted); max-width: 460px; }
+      footer.site { margin-top: 52px; border-top: 1px solid var(--line); padding: 24px 0 28px; }
+      .closing-copy { flex: 1 1 100%; text-align: center; color: var(--muted); font-size: 0.82rem; margin: 6px 0 0; }
+      @media (min-width: 760px) { footer.site { padding-bottom: 28px; } }
+      .footer-in { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+      .footer-brand { display: flex; align-items: center; gap: 9px; font-weight: 800; }
+      .footer-brand .wm { font-family: var(--font-disp); letter-spacing: 0.12em; font-size: 0.88rem; }
+      .footer-brand .wm span { color: var(--amber); }
+      footer.site a.bot-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 6px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
+      footer.site a.bot-link:hover { color: var(--amber); }
+      footer.site a.bot-link svg { width: 17px; height: 17px; }
+      .social-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .social-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; padding: 9px 18px; border-radius: 999px;
+        border: 1px solid var(--line-amber); background: var(--bg-soft);
+        color: var(--text); text-decoration: none;
+        font-weight: 700; font-size: 0.94rem; line-height: 1;
+        transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      }
+      .social-btn svg { width: 18px; height: 18px; flex: none; color: var(--amber); }
+      .social-btn svg.ic-x { width: 15px; height: 15px; }
+      .social-btn:hover { color: var(--amber); border-color: var(--amber); background: var(--card-2); transform: translateY(-2px); }
+      .social-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+      /* ---------- Sticky mobile CTA ---------- */
+      .sticky-cta { position: fixed; inset-inline: 0; bottom: 0; z-index: 50; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(10, 10, 12, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); display: flex; gap: 10px; }
+      .sticky-cta a { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 0.98rem; }
+      .sticky-cta a svg { width: 18px; height: 18px; }
+      .sticky-cta .s-primary { color: var(--on-amber); background: linear-gradient(135deg, var(--amber-2), var(--amber)); }
+      .sticky-cta .s-ghost { color: var(--text); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); flex: 0 0 auto; padding: 0 20px; }
+      @media (min-width: 760px) { .sticky-cta { display: none; } }
+
+      .rv-init .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .rv-init .reveal.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .plan .order-btn { transition: none; }
+        .status-dot { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="#top" aria-label="D'Arcy VPN">
+          <img class="logo" src="assets/globe-mask.webp" alt="" width="30" height="30" />
+          <b><span dir="ltr">D'Arcy <span>VPN</span></span></b>
+        </a>
+        <div class="header-side">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="fa" aria-pressed="false">فارسی</button>
+          </div>
+          <a class="header-cta" href="https://t.me/MrDarcyVpnBot" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.6c-1 .4-1 1.9.1 2.2l4.4 1.3 1.7 5.4c.3.9 1.4 1.1 2 .4l2.4-2.3 4.6 3.4c.8.6 2 .2 2.2-.8l1.8-14.6ZM8.5 12.4l9.3-5.9c.2-.1.4.2.2.3l-7.8 7.1-.3 3-1.4-4.5Z"/></svg>
+            <span data-i18n="order">Order</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-visual" aria-hidden="true">
+          <img src="assets/world-hero.webp" alt="" width="2352" height="1008" />
+        </div>
+        <div class="wrap hero-content">
+          <p class="status-line"><span class="status-dot" aria-hidden="true"></span>LIVE — FIXED IP · DE / FI</p>
+          <h1 class="headline"><span class="line" data-i18n="headline1">Fixed IP.</span><span class="line line-amber" data-i18n="headline2">Zero noise.</span></h1>
+          <p class="flags-line"><span data-i18n="flags_line">Fixed IP 🇩🇪 🇫🇮 🇳🇱 🇹🇷 🇦🇪 🇺🇸 🇬🇧</span></p>
+          <p class="tagline" data-i18n="tagline">A genuinely fixed IP — Germany &amp; Finland exits, one smart link.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-stack" href="https://t.me/MrDarcyVpnBot" target="_blank" rel="noopener">
+              <span class="stack-top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.6c-1 .4-1 1.9.1 2.2l4.4 1.3 1.7 5.4c.3.9 1.4 1.1 2 .4l2.4-2.3 4.6 3.4c.8.6 2 .2 2.2-.8l1.8-14.6ZM8.5 12.4l9.3-5.9c.2-.1.4.2.2.3l-7.8 7.1-.3 3-1.4-4.5Z"/></svg><span data-i18n="free_test">Free test</span></span>
+              <small>300 MB · 12 H</small>
+            </a>
+          </div>
+          <ul class="hero-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp1">Truly fixed IP</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp2">One smart link, 16 routes</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp3">Germany &amp; Finland</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp4">Pay in USDT</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Plans -->
+      <section class="block" aria-labelledby="plans-title">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 id="plans-title" data-i18n="plans_t">Plans</h2>
+            <p data-i18n="plans_s">Three plans. One fixed IP. Prices in USDT only.</p>
+          </div>
+
+          <div class="duration-bar">
+            <p class="duration-note" data-i18n-html="dur_note">Longer terms cost less: <b>3 months −5%</b> · <b>6 months −10%</b></p>
+          </div>
+
+          <div class="plans">
+            <article class="plan reveal" data-plan="a">
+              <h3 data-i18n="plan_a">🌑 Shadow</h3>
+              <p class="tier-sub" data-i18n="plan_a_sub">Light, everyday use</p>
+              <div class="plan-seg" role="group" aria-label="Duration">
+                <button type="button" data-months="1" aria-pressed="true"><span data-i18n="m1">1 month</span></button>
+                <button type="button" data-months="2" aria-pressed="false"><span data-i18n="m2">2 months</span></button>
+                <button type="button" data-months="3" aria-pressed="false"><span data-i18n="m3">3 months</span></button>
+              </div>
+              <div class="flat-price"><span class="flat-amount">$5</span><span class="flat-per" data-i18n="per_month">/ month</span></div>
+              <p class="allowance" data-i18n="allow_a">100 GB monthly allowance</p>
+              <p class="allowance" data-i18n="loc_a">1 location at a time</p>
+              <div class="total-box"><span class="t-label" data-period>Monthly price</span><span class="t-amount" data-total data-monthly="5">$5 USDT</span></div>
+            </article>
+
+            <article class="plan reveal" data-plan="b">
+              <h3 data-i18n="plan_b">👻 Ghost</h3>
+              <p class="tier-sub" data-i18n="plan_b_sub">Heavier use, multiple devices</p>
+              <div class="plan-seg" role="group" aria-label="Duration">
+                <button type="button" data-months="1" aria-pressed="true"><span data-i18n="m1">1 month</span></button>
+                <button type="button" data-months="3" aria-pressed="false"><span data-i18n="m3">3 months</span></button>
+                <button type="button" data-months="6" aria-pressed="false"><span data-i18n="m6">6 months</span></button>
+              </div>
+              <div class="flat-price"><span class="flat-amount">$7</span><span class="flat-per" data-i18n="per_month">/ month</span></div>
+              <p class="allowance" data-i18n="allow_b">300 GB monthly allowance</p>
+              <p class="allowance" data-i18n="loc_b">2 locations at a time</p>
+              <div class="total-box"><span class="t-label" data-period>Monthly price</span><span class="t-amount" data-total data-monthly="7">$7 USDT</span></div>
+            </article>
+
+            <article class="plan featured reveal" data-plan="c">
+              <span class="plan-badge" data-i18n="badge_c">Dedicated</span>
+              <h3 data-i18n="plan_c">🫥 Invisible</h3>
+              <p class="tier-sub" data-i18n="plan_c_sub">Maximum invisibility + dedicated IP</p>
+              <div class="plan-seg" role="group" aria-label="Duration">
+                <button type="button" data-months="1" aria-pressed="true"><span data-i18n="m1">1 month</span></button>
+                <button type="button" data-months="3" aria-pressed="false"><span data-i18n="m3">3 months</span></button>
+                <button type="button" data-months="6" aria-pressed="false"><span data-i18n="m6">6 months</span></button>
+              </div>
+              <div class="flat-price"><span class="flat-amount">$15</span><span class="flat-per" data-i18n="per_month">/ month</span></div>
+              <p class="allowance" data-i18n="allow_c">Unlimited · fair use</p>
+              <p class="allowance" data-i18n="loc_c">2 locations at a time</p>
+              <div class="total-box"><span class="t-label" data-period>Monthly price</span><span class="t-amount" data-total data-monthly="15">$15 USDT</span></div>
+            </article>
+          </div>
+
+          <p class="loc-note reveal" data-i18n="loc_note">A location means one home or workplace — every device behind the same router can connect at once.</p>
+
+          <div class="pay-strip reveal">
+            <div class="pay-ic" aria-hidden="true">₮</div>
+            <div>
+              <h3 data-i18n="pay_t">Payment in USDT only</h3>
+              <p data-i18n="pay_p">Order and pay inside the Telegram bot. Simple, done.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Countries -->
+      <section class="block" aria-labelledby="net-title">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 id="net-title" data-i18n="net_t">The network</h2>
+          </div>
+          <div class="countries">
+            <article class="country reveal">
+              <span class="code">DE — EUROPE</span>
+              <div class="big">GERMANY</div>
+              <p data-i18n="de_p">Nuremberg exit. Fast, stable, always on.</p>
+            </article>
+            <article class="country reveal">
+              <span class="code">FI — EUROPE</span>
+              <div class="big">FINLAND</div>
+              <p data-i18n="fi_p">Helsinki exit. A second home for your IP.</p>
+            </article>
+          </div>
+          <p class="grow-line reveal" data-i18n="grow">The network grows with demand.</p>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="block why-compact" aria-labelledby="why-title">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 id="why-title" data-i18n="why_t">Why D'Arcy VPN?</h2>
+            <p data-i18n="why_s">A fixed IP is either truly fixed — or it isn't.</p>
+          </div>
+          <div class="features">
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.79a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <h3 data-i18n="f1_t">Truly fixed IP</h3>
+              <p data-i18n="f1_p">Your address never changes. No rotating, no surprises.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
+              <h3 data-i18n="f2_t">One smart link</h3>
+              <p data-i18n="f2_p">Sixteen routes in a single link. One path drops, you stay online.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+              <h3 data-i18n="f3_t">Two exits</h3>
+              <p data-i18n="f3_p">Germany or Finland — switch whenever you like.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="2"/><rect x="17" y="10" width="5" height="10" rx="1.6"/><path d="M6 18h5"/></svg></div>
+              <h3 data-i18n="f4_t">Every device</h3>
+              <p data-i18n="f4_p">iPhone, Android, Windows and Mac — one subscription.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steps -->
+      <section class="block" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 id="how-title" data-i18n="how_t">Connect in three steps</h2>
+          </div>
+          <ol class="steps">
+            <li><span><b data-i18n="s1_t">Install an app</b> — <span data-i18n="s1_p">grab one from the downloads below.</span></span></li>
+            <li><span><b data-i18n="s2_t">Get your link</b> — <span data-i18n="s2_p">the bot sends it right after your order.</span></span></li>
+            <li><span><b data-i18n="s3_t">Paste &amp; connect</b> — <span data-i18n="s3_p">paste the link into the app and tap connect.</span></span></li>
+          </ol>
+          <div class="warn reveal" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <p><b data-i18n="warn_t">Copy the link — don't open it.</b> <span data-i18n="warn_p">Paste it into the app; opening it in a browser does nothing.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Apps & Guides (compact cards + modal) -->
+      <section class="block" aria-labelledby="guides-title">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 id="guides-title" data-i18n="guides_t">Apps &amp; guides</h2>
+            <p data-i18n="guides_s">Pick your device — one button for the download and the step-by-step guide.</p>
+          </div>
+          <div class="dev-grid">
+            <article class="plan featured compact reveal">
+              <h3 data-i18n="ios">📱 iPhone</h3>
+              <p class="tier-sub" data-i18n="dev_ios">Hiddify · Smart link</p>
+              <button type="button" class="order-btn" data-open-modal="tpl-iphone" data-i18n="dl_guide">Download &amp; guide</button>
+            </article>
+            <article class="plan featured compact reveal">
+              <h3 data-i18n="android">🤖 Android</h3>
+              <p class="tier-sub" data-i18n="dev_android">Hiddify · Regular link</p>
+              <button type="button" class="order-btn" data-open-modal="tpl-android" data-i18n="dl_guide">Download &amp; guide</button>
+            </article>
+            <article class="plan featured compact reveal">
+              <h3 data-i18n="windows">🪟 Windows</h3>
+              <p class="tier-sub" data-i18n="dev_win">Hiddify · Regular link</p>
+              <button type="button" class="order-btn" data-open-modal="tpl-windows" data-i18n="dl_guide">Download &amp; guide</button>
+            </article>
+            <article class="plan featured compact reveal">
+              <h3 data-i18n="mac">🍎 Mac</h3>
+              <p class="tier-sub" data-i18n="dev_mac">Hiddify · Regular link</p>
+              <button type="button" class="order-btn" data-open-modal="tpl-mac" data-i18n="dl_guide">Download &amp; guide</button>
+            </article>
+          </div>
+          <div class="sec-head reveal" style="margin-top:44px">
+            <h2 data-i18n="rsv_t">🛟 For the emergency day</h2>
+            <p data-i18n="rsv_s">When every normal route is blocked, these routes usually still work. Instructions only — the ready file and link come from support when needed.</p>
+          </div>
+          <div class="dev-grid three">
+            <article class="plan compact reveal">
+              <h3 data-i18n="awg_t">🛡 AmneziaWG</h3>
+              <p class="tier-sub" data-i18n="awg_s2">Backup tunnel · works by config file</p>
+              <button type="button" class="order-btn" data-open-modal="tpl-awg" data-i18n="howto">Guide</button>
+            </article>
+            <article class="plan compact reveal">
+              <h3 data-i18n="dns_t">🐢 DNS tunnel (dnstt)</h3>
+              <p class="tier-sub" data-i18n="dns_s2">Works when everything else is blocked</p>
+              <button type="button" class="order-btn" data-open-modal="tpl-dnstt" data-i18n="howto">Guide</button>
+            </article>
+            <article class="plan compact reveal">
+              <h3 data-i18n="xhttp_t">🚀 XHTTP</h3>
+              <p class="tier-sub" data-i18n="xhttp_s2">CDN-fronted route · Android &amp; Windows</p>
+              <button type="button" class="order-btn" data-open-modal="tpl-xhttp" data-i18n="howto">Guide</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guide modal -->
+      <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+          <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+          <h3 id="modal-title" dir="auto"></h3>
+          <div id="modal-body"></div>
+        </div>
+      </div>
+
+      <template id="tpl-iphone" data-title="📱 راهنمای اتصال — آیفون">
+        <div lang="fa" dir="rtl">
+          <div class="dl-block">
+            <a class="dl-main" href="https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532" target="_blank" rel="noopener">دانلود Hiddify</a>
+            <p class="dl-alts">گزینه‌ی جایگزین: <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">Streisand</a> (لینک معمولی)</p>
+          </div>
+          <div class="g-body">
+                <ol>
+                  <li>یکی از این اپ‌ها رو از اپ‌استور نصب کن: <b>Hiddify</b> (پیشنهاد ما — با لینک هوشمند): <a href="https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532" target="_blank" rel="noopener">دانلود Hiddify</a> — یا <b>Streisand</b> (با لینک معمولی): <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">دانلود Streisand</a></li>
+                  <li>لینک اشتراکت رو از پیام خرید کپی کن (روش کلیک نکن): توی Hiddify ← «لینک هوشمند»؛ توی Streisand ← «لینک معمولی».</li>
+                  <li>ایمپورت کن: Hiddify: دکمه‌ی + ← «افزودن از کلیپ‌بورد» (خودش سریع‌ترین مسیر رو انتخاب می‌کنه). Streisand: دکمه‌ی + ← «Import from Clipboard».</li>
+                  <li>وصل شو: کانفیگ رو انتخاب کن و دکمه‌ی اتصال رو بزن؛ اگه آیفون اجازه‌ی ساخت کانفیگ VPN خواست، «Allow» رو بزن.</li>
+                  <li>چک کن: Safari رو باز کن و یه سایت باز کن — آی‌پی‌ت باید آلمان یا فنلاند نشون بده ✅</li>
+                </ol>
+                <p>اگه مسیری وصل نشد (لینک معمولی)، به ترتیب اینا رو امتحان کن: hy2 ← tuic ← reality ← grpc؛ مسیرهای anytls، ss2022 و trojan هم توی لیستت هستن.</p>
+                <p>📎 <b>لینک مستقیم ویژه:</b> اگه پشتیبانی یه لینک مستقیم (vless://...) برات فرستاد، کپی کن و توی Hiddify یا Streisand با «Import from Clipboard» ایمپورتش کن. ⚠️ لینک‌های XHTTP روی آیفون کار نمی‌کنن — اگه چنین لینکی به دستت رسید، به پشتیبانی اطلاع بده.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-iphone-en" data-title="📱 Connection guide — iPhone">
+        <div lang="en" dir="ltr">
+          <div class="dl-block">
+            <a class="dl-main" href="https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532" target="_blank" rel="noopener">Download Hiddify</a>
+            <p class="dl-alts">Alternative: <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">Streisand</a> (regular link)</p>
+          </div>
+          <div class="g-body">
+                <ol>
+                  <li>Install one of these apps from the App Store: <b>Hiddify</b> (our pick — with the smart link): <a href="https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532" target="_blank" rel="noopener">Download Hiddify</a> — or <b>Streisand</b> (with the regular link): <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">Download Streisand</a></li>
+                  <li>Copy your subscription link from the purchase message (don't click on it): in Hiddify → the "smart link"; in Streisand → the "regular link".</li>
+                  <li>Import: Hiddify: the + button → "Add from Clipboard" (it picks the fastest route itself). Streisand: the + button → "Import from Clipboard".</li>
+                  <li>Connect: select the config and tap the connect button; if your iPhone asks permission to add a VPN configuration, tap "Allow".</li>
+                  <li>Check: open Safari and load a site — your IP should show Germany or Finland ✅</li>
+                </ol>
+                <p>If a route doesn't connect (regular link), try them in this order: hy2 → tuic → reality → grpc; the anytls, ss2022 and trojan routes are in your list too.</p>
+                <p>📎 <b>Special direct link:</b> if support sent you a direct link (vless://...), copy it and import it in Hiddify or Streisand with "Import from Clipboard". ⚠️ XHTTP links don't work on iPhone — if you receive one, let support know.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-android" data-title="🤖 راهنمای اتصال — اندروید">
+        <div lang="fa" dir="rtl">
+          <div class="dl-block">
+            <a class="dl-main" href="https://play.google.com/store/apps/details?id=app.hiddify.com" target="_blank" rel="noopener">دانلود Hiddify</a>
+            <p class="dl-alts">گزینه‌ی جایگزین: <a href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">v2rayNG</a> (لینک معمولی)</p>
+          </div>
+          <div class="g-body">
+                <ol>
+                  <li>یکی از این اپ‌ها رو نصب کن: <b>Hiddify</b> از گوگل‌پلی: <a href="https://play.google.com/store/apps/details?id=app.hiddify.com" target="_blank" rel="noopener">دانلود Hiddify</a> — یا <b>v2rayNG</b> فقط از گیت‌هاب رسمی: <a href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">دانلود v2rayNG</a></li>
+                  <li>«لینک معمولی» اشتراکت رو از پیام خرید کپی کن (روش کلیک نکن). ⚠️ لینک هوشمند روی اندروید کار نمی‌کنه — حتماً لینک معمولی رو بردار.</li>
+                  <li>ایمپورت کن: Hiddify: دکمه‌ی + ← «افزودن از کلیپ‌بورد». v2rayNG: منوی ☰ ← Subscription ← دکمه‌ی + ← لینک رو پیست و ذخیره کن؛ بعد دوباره منوی ☰ ← «Update subscription».</li>
+                  <li>وصل شو: یه کانفیگ رو انتخاب کن و دکمه‌ی اتصال رو بزن.</li>
+                  <li>چک کن: مرورگر رو باز کن و یه سایت باز کن — آی‌پی‌ت باید آلمان یا فنلاند نشون بده ✅</li>
+                </ol>
+                <p>اگه مسیری وصل نشد، به ترتیب اینا رو امتحان کن: hy2 ← tuic ← reality ← grpc؛ مسیرهای anytls، ss2022 و trojan هم توی لیستت هستن.</p>
+                <p>📎 <b>لینک مستقیم ویژه:</b> اگه همراه خریدت یا از طرف پشتیبانی یه لینک مستقیم (vless://...) فرستاده شد، کپی کن و توی MahsaNG از «Import config from Clipboard» ایمپورتش کن. لینک‌های XHTTP فقط روی اندروید و با MahsaNG کار می‌کنن.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-android-en" data-title="🤖 Connection guide — Android">
+        <div lang="en" dir="ltr">
+          <div class="dl-block">
+            <a class="dl-main" href="https://play.google.com/store/apps/details?id=app.hiddify.com" target="_blank" rel="noopener">Download Hiddify</a>
+            <p class="dl-alts">Alternative: <a href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">v2rayNG</a> (regular link)</p>
+          </div>
+          <div class="g-body">
+                <ol>
+                  <li>Install one of these apps: <b>Hiddify</b> from Google Play: <a href="https://play.google.com/store/apps/details?id=app.hiddify.com" target="_blank" rel="noopener">Download Hiddify</a> — or <b>v2rayNG</b>, only from the official GitHub: <a href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">Download v2rayNG</a></li>
+                  <li>Copy the "regular link" of your subscription from the purchase message (don't click on it). ⚠️ The smart link does not work on Android — make sure you take the regular link.</li>
+                  <li>Import: Hiddify: the + button → "Add from Clipboard". v2rayNG: the ☰ menu → Subscription → the + button → paste the link and save it; then again the ☰ menu → "Update subscription".</li>
+                  <li>Connect: select a config and tap the connect button.</li>
+                  <li>Check: open your browser and load a site — your IP should show Germany or Finland ✅</li>
+                </ol>
+                <p>If a route doesn't connect, try them in this order: hy2 → tuic → reality → grpc; the anytls, ss2022 and trojan routes are in your list too.</p>
+                <p>📎 <b>Special direct link:</b> if a direct link (vless://...) was sent with your purchase or by support, copy it and import it in MahsaNG with "Import config from Clipboard". XHTTP links only work on Android, and only with MahsaNG.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-windows" data-title="🪟 راهنمای اتصال — ویندوز">
+        <div lang="fa" dir="rtl">
+          <div class="dl-block">
+            <a class="dl-main" href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">دانلود Hiddify</a>
+            <p class="dl-alts">گزینه‌ی جایگزین: <a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">v2rayN</a> (لینک معمولی)</p>
+          </div>
+          <div class="g-body">
+                <ol>
+                  <li>یکی از این اپ‌ها رو فقط از گیت‌هاب رسمی نصب کن: <b>Hiddify</b>: <a href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">دانلود Hiddify</a> — یا <b>v2rayN</b>: <a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">دانلود v2rayN</a></li>
+                  <li>«لینک معمولی» اشتراکت رو از پیام خرید کپی کن (روش کلیک نکن).</li>
+                  <li>ایمپورت کن: Hiddify: «پروفایل جدید» ← «افزودن از کلیپ‌بورد». v2rayN: منوی Subscription ← Subscription group setting ← لینک رو توی کادر URL پیست و OK کن؛ بعد از منوی Subscription گزینه‌ی «Update subscription» رو بزن.</li>
+                  <li>وصل شو: یه کانفیگ رو انتخاب کن و اتصال رو روشن کن (توی v2rayN گزینه‌ی «Set system proxy» رو هم فعال کن).</li>
+                  <li>چک کن: مرورگر رو باز کن و یه سایت باز کن — آی‌پی‌ت باید آلمان یا فنلاند نشون بده ✅</li>
+                </ol>
+                <p>اگه مسیری وصل نشد، به ترتیب اینا رو امتحان کن: hy2 ← tuic ← reality ← grpc؛ مسیرهای anytls، ss2022 و trojan هم توی لیستت هستن.</p>
+                <p>📎 <b>لینک مستقیم ویژه:</b> اگه پشتیبانی یه لینک مستقیم (vless://...) برات فرستاد، کپی کن و توی اپ با «افزودن از کلیپ‌بورد» ایمپورتش کن.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-windows-en" data-title="🪟 Connection guide — Windows">
+        <div lang="en" dir="ltr">
+          <div class="dl-block">
+            <a class="dl-main" href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">Download Hiddify</a>
+            <p class="dl-alts">Alternative: <a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">v2rayN</a> (regular link)</p>
+          </div>
+          <div class="g-body">
+                <ol>
+                  <li>Install one of these apps, only from the official GitHub: <b>Hiddify</b>: <a href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">Download Hiddify</a> — or <b>v2rayN</b>: <a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">Download v2rayN</a></li>
+                  <li>Copy the "regular link" of your subscription from the purchase message (don't click on it).</li>
+                  <li>Import: Hiddify: "New profile" → "Add from Clipboard". v2rayN: the Subscription menu → Subscription group setting → paste the link into the URL box and click OK; then from the Subscription menu choose "Update subscription".</li>
+                  <li>Connect: select a config and turn the connection on (in v2rayN, also enable "Set system proxy").</li>
+                  <li>Check: open your browser and load a site — your IP should show Germany or Finland ✅</li>
+                </ol>
+                <p>If a route doesn't connect, try them in this order: hy2 → tuic → reality → grpc; the anytls, ss2022 and trojan routes are in your list too.</p>
+                <p>📎 <b>Special direct link:</b> if support sent you a direct link (vless://...), copy it and import it in the app with "Add from Clipboard".</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-mac" data-title="🍎 راهنمای اتصال — مک">
+        <div lang="fa" dir="rtl">
+          <div class="dl-block">
+            <a class="dl-main" href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">دانلود Hiddify</a>
+            <p class="dl-alts">گزینه‌ی جایگزین: <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">Streisand</a> (لینک معمولی)</p>
+          </div>
+          <div class="g-body">
+                <ol>
+                  <li>اپ <b>Hiddify</b> رو فقط از گیت‌هاب رسمی نصب کن: <a href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">دانلود Hiddify</a> — یا <b>Streisand</b> رو از اپ‌استور مک بگیر: <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">دانلود Streisand</a></li>
+                  <li>«لینک معمولی» اشتراکت رو از پیام خرید کپی کن (روش کلیک نکن). لینک هوشمند مخصوص آیفونه.</li>
+                  <li>ایمپورت کن: Hiddify: «پروفایل جدید» ← «افزودن از کلیپ‌بورد». Streisand: دکمه‌ی + ← «Import from Clipboard».</li>
+                  <li>وصل شو: کانفیگ رو انتخاب کن و اتصال رو بزن؛ اگه مک اجازه‌ی ساخت کانفیگ VPN خواست، تأییدش کن.</li>
+                  <li>چک کن: مرورگر رو باز کن و یه سایت باز کن — آی‌پی‌ت باید آلمان یا فنلاند نشون بده ✅</li>
+                </ol>
+                <p>اگه مسیری وصل نشد، به ترتیب اینا رو امتحان کن: hy2 ← tuic ← reality ← grpc؛ مسیرهای anytls، ss2022 و trojan هم توی لیستت هستن.</p>
+                <p>📎 <b>لینک مستقیم ویژه:</b> اگه پشتیبانی یه لینک مستقیم (vless://...) برات فرستاد، کپی کن و با «افزودن از کلیپ‌بورد» ایمپورتش کن.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-mac-en" data-title="🍎 Connection guide — Mac">
+        <div lang="en" dir="ltr">
+          <div class="dl-block">
+            <a class="dl-main" href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">Download Hiddify</a>
+            <p class="dl-alts">Alternative: <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">Streisand</a> (regular link)</p>
+          </div>
+          <div class="g-body">
+                <ol>
+                  <li>Install the <b>Hiddify</b> app, only from the official GitHub: <a href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">Download Hiddify</a> — or get <b>Streisand</b> from the Mac App Store: <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">Download Streisand</a></li>
+                  <li>Copy the "regular link" of your subscription from the purchase message (don't click on it). The smart link is for iPhone only.</li>
+                  <li>Import: Hiddify: "New profile" → "Add from Clipboard". Streisand: the + button → "Import from Clipboard".</li>
+                  <li>Connect: select the config and tap connect; if your Mac asks permission to add a VPN configuration, approve it.</li>
+                  <li>Check: open your browser and load a site — your IP should show Germany or Finland ✅</li>
+                </ol>
+                <p>If a route doesn't connect, try them in this order: hy2 → tuic → reality → grpc; the anytls, ss2022 and trojan routes are in your list too.</p>
+                <p>📎 <b>Special direct link:</b> if support sent you a direct link (vless://...), copy it and import it with "Add from Clipboard".</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-awg" data-title="🛡 آموزش AmneziaWG — تونل روز مبادا">
+        <div lang="fa" dir="rtl">
+          <p lang="fa" dir="rtl" style="margin:0 0 14px"><b>در روز مبادا، فایل و لینک آماده از پشتیبانی می‌گیری — اینجا فقط آموزش روش استفاده‌ست.</b></p>
+          <div class="g-body">
+                <p>این مسیر جدا از اشتراک معمولیه و با یه فایل کانفیگ (.conf) کار می‌کنه؛ برای روزهای فیلترینگ سنگین نگهش دار.</p>
+                <ol>
+                  <li>اپ <b>AmneziaWG</b> رو نصب کن: آیفون از <a href="https://apps.apple.com/us/app/amneziawg/id6478942365" target="_blank" rel="noopener">اپ‌استور</a> — اندروید از <a href="https://play.google.com/store/apps/details?id=org.amnezia.awg" target="_blank" rel="noopener">گوگل‌پلی</a> — ویندوز از <a href="https://github.com/amnezia-vpn/amneziawg-windows-client/releases" target="_blank" rel="noopener">گیت‌هاب رسمی</a>.</li>
+                  <li>فایل کانفیگی که پشتیبانی برات فرستاده رو ذخیره کن: روش بزن ← اشتراک‌گذاری ← «Save to Files».</li>
+                  <li>اپ AmneziaWG رو باز کن، دکمه‌ی + رو بزن، «Import from file» رو انتخاب کن و فایل رو بردار.</li>
+                  <li>اگه گوشی اجازه‌ی ساخت کانفیگ VPN خواست، «Allow» رو بزن و با Face ID یا رمز تأیید کن.</li>
+                  <li>سوئیچ کنار تونل رو روشن کن — وقتی «Connected» شد، وصل شدی ✅ برای چک‌کردن، مرورگر رو باز کن و یه سایت باز کن.</li>
+                </ol>
+                <p>⚠️ این فایل مثل کلید شخصیه — برای کسی نفرستش و جایی منتشرش نکن.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-awg-en" data-title="🛡 AmneziaWG guide — the emergency-day tunnel">
+        <div lang="en" dir="ltr">
+          <p lang="en" dir="ltr" style="margin:0 0 14px"><b>On the emergency day, you receive the ready file and link from support — this page only teaches the method.</b></p>
+          <div class="g-body">
+                <p>This route is separate from your regular subscription and works with a config file (.conf); keep it for days of heavy filtering.</p>
+                <ol>
+                  <li>Install the <b>AmneziaWG</b> app: iPhone from the <a href="https://apps.apple.com/us/app/amneziawg/id6478942365" target="_blank" rel="noopener">App Store</a> — Android from <a href="https://play.google.com/store/apps/details?id=org.amnezia.awg" target="_blank" rel="noopener">Google Play</a> — Windows from the <a href="https://github.com/amnezia-vpn/amneziawg-windows-client/releases" target="_blank" rel="noopener">official GitHub</a>.</li>
+                  <li>Save the config file support sent you: tap it → Share → "Save to Files".</li>
+                  <li>Open the AmneziaWG app, tap the + button, choose "Import from file" and pick the file.</li>
+                  <li>If your phone asks permission to add a VPN configuration, tap "Allow" and confirm with Face ID or your passcode.</li>
+                  <li>Turn on the switch next to the tunnel — when it says "Connected", you're in ✅ To check, open your browser and load a site.</li>
+                </ol>
+                <p>⚠️ This file is like a personal key — don't forward it to anyone or publish it anywhere.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-dnstt" data-title="🐢 آموزش تونل DNS (dnstt) — وقتی همه‌چیز بسته‌ست">
+        <div lang="fa" dir="rtl">
+          <p lang="fa" dir="rtl" style="margin:0 0 14px"><b>در روز مبادا، فایل و لینک آماده از پشتیبانی می‌گیری — اینجا فقط آموزش روش استفاده‌ست.</b></p>
+          <div class="g-body">
+                <p>تونل DNS یعنی اینترنت از داخل پرس‌وجوهای DNS رد می‌شه؛ کند است (در حد پیام‌رسانی و وب سبک) ولی وقتی همه‌چیز بسته است معمولاً همین یکی باز می‌مونه. این تونل روی دامنه‌ی <span class="ltr">d.darcy.quest</span> کار می‌کنه.</p>
+                <ol>
+                  <li>روی اندروید، اپ <b>MahsaNG</b> رو نصب کن: از <a href="https://play.google.com/store/apps/details?id=com.MahsaNet.MahsaNG" target="_blank" rel="noopener">گوگل‌پلی</a> یا <a href="https://github.com/GFW-knocker/MahsaNG/releases" target="_blank" rel="noopener">گیت‌هاب رسمی</a> — این اپ از Dnstt و MasterDNS پشتیبانی می‌کنه.</li>
+                  <li>پشتیبانی در روز مبادا کانفیگ آماده‌ی تونل (همراه کلید اتصال) رو جدا و خصوصی برات می‌فرسته — لازم نیست چیزی رو دستی بسازی.</li>
+                  <li>کانفیگ رو توی MahsaNG ایمپورت کن (از کلیپ‌بورد یا فایل، مثل بقیه‌ی کانفیگ‌ها) و پروفایل تونل رو انتخاب کن.</li>
+                  <li>دکمه‌ی اتصال رو بزن و کمی صبر کن؛ اتصال DNS ذاتاً کندتر بالا میاد.</li>
+                  <li>مرورگر رو باز کن و یه سایت سبک (مثلاً صفحه‌ی جست‌وجوی گوگل) رو امتحان کن؛ برای پیام‌رسانی و وب سبک طراحی شده، نه دانلود و ویدیو.</li>
+                </ol>
+                <p>اگه وصل نشد، اسکرین‌شات خطا رو برای پشتیبانی بفرست.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-dnstt-en" data-title="🐢 DNS tunnel (dnstt) guide — when everything is blocked">
+        <div lang="en" dir="ltr">
+          <p lang="en" dir="ltr" style="margin:0 0 14px"><b>On the emergency day, you receive the ready file and link from support — this page only teaches the method.</b></p>
+          <div class="g-body">
+                <p>A DNS tunnel means your internet passes inside DNS queries; it is slow (enough for messaging and light web), but when everything is blocked, this is usually the one that still works. This tunnel runs on the domain <span class="ltr">d.darcy.quest</span>.</p>
+                <ol>
+                  <li>On Android, install the <b>MahsaNG</b> app: from <a href="https://play.google.com/store/apps/details?id=com.MahsaNet.MahsaNG" target="_blank" rel="noopener">Google Play</a> or the <a href="https://github.com/GFW-knocker/MahsaNG/releases" target="_blank" rel="noopener">official GitHub</a> — this app supports Dnstt and MasterDNS.</li>
+                  <li>On the emergency day, support sends you the ready-made tunnel config (with the connection key) separately and privately — you don't need to build anything by hand.</li>
+                  <li>Import the config into MahsaNG (from clipboard or file, like other configs) and select the tunnel profile.</li>
+                  <li>Tap the connect button and wait a bit; a DNS connection is inherently slower to come up.</li>
+                  <li>Open your browser and try a light site (for example the Google search page); it is designed for messaging and light web, not downloads and video.</li>
+                </ol>
+                <p>If it doesn't connect, send a screenshot of the error to support.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-xhttp" data-title="🚀 آموزش XHTTP — مسیر CDN روز مبادا">
+        <div lang="fa" dir="rtl">
+          <p lang="fa" dir="rtl" style="margin:0 0 14px"><b>در روز مبادا، فایل و لینک آماده از پشتیبانی می‌گیری — اینجا فقط آموزش روش استفاده‌ست.</b></p>
+          <div class="g-body">
+                <p>این مسیر ترافیک رو از پشت یه CDN رد می‌کنه، برای همین وقتی مسیرهای مستقیم بسته‌ان معمولاً هنوز بازه. پشتیبانی در روز مبادا یه لینک مستقیم (<span class="ltr">vless://</span>) مخصوص XHTTP برات می‌فرسته — اون لینک توی اشتراک معمولی نیست.</p>
+                <ol>
+                  <li><b>اندروید:</b> اپ <b>MahsaNG</b> رو نصب کن: از <a href="https://play.google.com/store/apps/details?id=com.MahsaNet.MahsaNG" target="_blank" rel="noopener">گوگل‌پلی</a> یا <a href="https://github.com/GFW-knocker/MahsaNG/releases" target="_blank" rel="noopener">گیت‌هاب رسمی</a> — لینک XHTTP رو فقط این اپ روی اندروید باز می‌کنه.</li>
+                  <li><b>ویندوز:</b> اپ <b>v2rayN</b> رو فقط از <a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">گیت‌هاب رسمی</a> نصب کن.</li>
+                  <li>لینکی که پشتیبانی فرستاده رو کپی کن (روش کلیک نکن). اندروید: توی MahsaNG از «Import config from Clipboard» ایمپورتش کن. ویندوز: توی v2rayN از منوی Subscription گزینه‌ی «Import URL from clipboard» رو بزن.</li>
+                  <li>کانفیگ واردشده رو انتخاب کن و دکمه‌ی اتصال رو بزن (توی v2rayN گزینه‌ی «Set system proxy» رو هم فعال کن).</li>
+                  <li>چک کن: مرورگر رو باز کن و یه سایت باز کن — آی‌پی‌ت باید آلمان یا فنلاند نشون بده ✅</li>
+                </ol>
+                <p>⚠️ <b>آیفون و مک:</b> لینک‌های XHTTP توی اپ‌های iOS کار نمی‌کنن — اگه آیفون داری، در روز مبادا از مسیر WS-CDN (با Hiddify) یا AmneziaWG استفاده کن.</p>
+                <p>اگه وصل نشد، اسکرین‌شات خطا رو برای پشتیبانی بفرست.</p>
+          </div>
+        </div>
+      </template>
+      <template id="tpl-xhttp-en" data-title="🚀 XHTTP guide — the emergency-day CDN route">
+        <div lang="en" dir="ltr">
+          <p lang="en" dir="ltr" style="margin:0 0 14px"><b>On the emergency day, you receive the ready file and link from support — this page only teaches the method.</b></p>
+          <div class="g-body">
+                <p>This route passes your traffic through a CDN, which is why it usually still works when the direct routes are blocked. On the emergency day, support sends you a direct link (<span class="ltr">vless://</span>) made for XHTTP — that link is not part of your regular subscription.</p>
+                <ol>
+                  <li><b>Android:</b> install the <b>MahsaNG</b> app: from <a href="https://play.google.com/store/apps/details?id=com.MahsaNet.MahsaNG" target="_blank" rel="noopener">Google Play</a> or the <a href="https://github.com/GFW-knocker/MahsaNG/releases" target="_blank" rel="noopener">official GitHub</a> — on Android, only this app opens XHTTP links.</li>
+                  <li><b>Windows:</b> install the <b>v2rayN</b> app, only from the <a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">official GitHub</a>.</li>
+                  <li>Copy the link support sent you (don't click on it). Android: in MahsaNG, import it with "Import config from Clipboard". Windows: in v2rayN, use "Import URL from clipboard" in the Subscription menu.</li>
+                  <li>Select the imported config and tap connect (in v2rayN, also enable "Set system proxy").</li>
+                  <li>Check: open your browser and load a site — your IP should show Germany or Finland ✅</li>
+                </ol>
+                <p>⚠️ <b>iPhone &amp; Mac:</b> XHTTP links do not work in iOS apps — if you have an iPhone, on the emergency day use the WS-CDN route (with Hiddify) or AmneziaWG instead.</p>
+                <p>If it doesn't connect, send a screenshot of the error to support.</p>
+          </div>
+        </div>
+      </template>
+
+
+      <!-- Final CTA -->
+      <div class="final-cta">
+        <div class="wrap reveal">
+          <h2 data-i18n="cta_t">Test first. Then decide.</h2>
+          <p data-i18n="cta_p">300 MB free for 12 hours — from the bot, no payment needed.</p>
+          <a class="btn btn-primary" href="https://t.me/MrDarcyVpnBot" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.6c-1 .4-1 1.9.1 2.2l4.4 1.3 1.7 5.4c.3.9 1.4 1.1 2 .4l2.4-2.3 4.6 3.4c.8.6 2 .2 2.2-.8l1.8-14.6ZM8.5 12.4l9.3-5.9c.2-.1.4.2.2.3l-7.8 7.1-.3 3-1.4-4.5Z"/></svg>
+            <span data-i18n="cta_b">Start in the Telegram bot</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap footer-in">
+        <div class="footer-brand">
+          <span class="wm" dir="ltr">D'ARCY <span>VPN</span></span><span aria-hidden="true">👻</span>
+        </div>
+        <nav class="social-row" aria-label="D'Arcy VPN — social media">
+          <a class="social-btn" href="https://instagram.com/darcyvpnir" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span>
+          </a>
+          <a class="social-btn" href="https://x.com/DarcyVPNir" target="_blank" rel="noopener" aria-label="X">
+            <svg class="ic-x" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span>X</span>
+          </a>
+          <a class="social-btn" href="https://t.me/DarcyVPNir" target="_blank" rel="noopener" aria-label="Telegram channel">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.6c-1 .4-1 1.9.1 2.2l4.4 1.3 1.7 5.4c.3.9 1.4 1.1 2 .4l2.4-2.3 4.6 3.4c.8.6 2 .2 2.2-.8l1.8-14.6ZM8.5 12.4l9.3-5.9c.2-.1.4.2.2.3l-7.8 7.1-.3 3-1.4-4.5Z"/></svg><span>Telegram</span>
+          </a>
+        </nav>
+        <p class="closing-copy" dir="ltr">© 2026 D'Arcy VPN</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ================= i18n ================= */
+        var I18N = {
+          en: {
+            order: 'Order', order_tg: 'Order on Telegram', free_test: 'Free test',
+            headline1: 'Fixed IP.', headline2: 'Zero noise.',
+            tagline: 'A genuinely fixed IP — Germany & Finland exits, one smart link.',
+            flags_line: 'Fixed IP 🇩🇪 🇫🇮 🇳🇱 🇹🇷 🇦🇪 🇺🇸 🇬🇧',
+            hp1: 'Truly fixed IP', hp2: 'One smart link, 16 routes', hp3: 'Germany & Finland', hp4: 'Pay in USDT',
+            why_t: "Why D'Arcy VPN?", why_s: "A fixed IP is either truly fixed — or it isn't.",
+            f1_t: 'Truly fixed IP', f1_p: 'Your address never changes. No rotating, no surprises.',
+            f2_t: 'One smart link', f2_p: 'Sixteen routes in a single link. One path drops, you stay online.',
+            f3_t: 'Two exits', f3_p: 'Germany or Finland — switch whenever you like.',
+            f4_t: 'Every device', f4_p: 'iPhone, Android, Windows and Mac — one subscription.',
+            net_t: 'The network',
+            de_p: 'Nuremberg exit. Fast, stable, always on.', fi_p: 'Helsinki exit. A second home for your IP.',
+            grow: 'The network grows with demand.',
+            plans_t: 'Plans', plans_s: 'Three plans. One fixed IP. Prices in USDT only.',
+            dur_note: 'Longer terms cost less: <b>3 months −5%</b> · <b>6 months −10%</b>',
+            m1: '1 month', m2: '2 months', m3: '3 months', m6: '6 months',
+            gb: 'GB', per_month: '/ month',
+            allow_a: '100 GB monthly allowance', allow_b: '300 GB monthly allowance', allow_c: 'Unlimited · fair use',
+            loc_a: '1 location at a time', loc_b: '2 locations at a time', loc_c: '2 locations at a time',
+            loc_note: 'A location means one home or workplace — every device behind the same router can connect at once.',
+            plan_a: '🌑 Shadow', plan_a_sub: 'Light, everyday use', order_a: 'Order Shadow',
+            plan_b: '👻 Ghost', plan_b_sub: 'Heavier use, multiple devices', order_b: 'Order Ghost',
+            badge_c: 'Dedicated', plan_c: '🫥 Invisible', plan_c_sub: 'Maximum invisibility + dedicated IP', order_c: 'Order Invisible',
+            period_1: 'Monthly price', period_n: 'Total for {m} months, −{d}% applied',
+            pay_t: 'Payment in USDT only', pay_p: 'Order and pay inside the Telegram bot. Simple, done.',
+            how_t: 'Connect in three steps',
+            s1_t: 'Install an app', s1_p: 'grab one from the downloads below.',
+            s2_t: 'Get your link', s2_p: 'the bot sends it right after your order.',
+            s3_t: 'Paste & connect', s3_p: 'paste the link into the app and tap connect.',
+            warn_t: "Copy the link — don't open it.", warn_p: 'Paste it into the app; opening it in a browser does nothing.',
+            apps_t: 'Get the app', apps_s: 'One recommended app per device — just tap the big button.',
+            ios: '📱 iPhone', android: '🤖 Android', desktop: 'Windows & Mac', windows: '🪟 Windows', mac: '🍎 Mac',
+            pick: '✅ Our pick', alts: 'Alternatives', paste_smart: 'Paste the smart link into this app.', paste_reg_a: 'Paste the regular link into this app — the smart link does not work on Android.', paste_reg: 'Paste the regular link into this app.',
+            smart: 'Smart link ✓', regular: 'Regular link', regular_gh: 'Regular link · GitHub', regular_win: 'Regular link · Windows', smart_mac: 'Smart link ✓ · Mac', regular_mac: 'Regular link · Mac',
+            guides_t: 'Apps & guides', guides_s: 'Pick your device — one button for the download and the step-by-step guide.',
+            dl_guide: 'Download & guide', howto: 'Guide',
+            dev_ios: 'Hiddify · Smart link', dev_android: 'Hiddify · Regular link', dev_win: 'Hiddify · Regular link', dev_mac: 'Hiddify · Regular link',
+            awg_t: '🛡 AmneziaWG', awg_s2: 'Backup tunnel · works by config file', dns_t: '🐢 DNS tunnel (dnstt)', dns_s2: 'Works when everything else is blocked', xhttp_t: '🚀 XHTTP', xhttp_s2: 'CDN-fronted route · Android & Windows',
+            rsv_t: '🛟 For the emergency day', rsv_s: 'When every normal route is blocked, these routes usually still work. Instructions only — the ready file and link come from support when needed.',
+            emerg: 'Emergency', emerg_win: 'Emergency · Windows',
+            cta_t: 'Test first. Then decide.', cta_p: '300 MB free for 12 hours — from the bot, no payment needed.', cta_b: 'Start in the Telegram bot',
+            bot_link: "D'Arcy VPN on Telegram"
+          },
+          fa: {
+            order: 'سفارش', order_tg: 'سفارش در تلگرام', free_test: 'تست رایگان',
+            headline1: 'آی‌پی ثابت.', headline2: 'بدون نویز.',
+            tagline: 'یک IP ثابت واقعی — خروجی آلمان و فنلاند، با یک لینک هوشمند.',
+            flags_line: 'آی‌پی ثابت 🇩🇪 🇫🇮 🇳🇱 🇹🇷 🇦🇪 🇺🇸 🇬🇧',
+            hp1: 'IP ثابت واقعی', hp2: 'یک لینک هوشمند، ۱۶ مسیر', hp3: 'آلمان و فنلاند', hp4: 'پرداخت با تتر',
+            why_t: 'چرا D’Arcy VPN؟', why_s: 'IP ثابت یا واقعاً ثابته، یا اصلاً نیست.',
+            f1_t: 'IP ثابت واقعی', f1_p: 'آدرست هیچ‌وقت عوض نمی‌شه؛ بدون چرخش و غافلگیری.',
+            f2_t: 'یک لینک هوشمند', f2_p: 'شانزده مسیر توی یک لینک؛ یک مسیر بخوابه، تو وصلی.',
+            f3_t: 'دو خروجی', f3_p: 'آلمان یا فنلاند — هر وقت خواستی عوضش کن.',
+            f4_t: 'همه دستگاه‌ها', f4_p: 'آیفون، اندروید، ویندوز و مک — با یک اشتراک.',
+            net_t: 'شبکه',
+            de_p: 'خروجی نورنبرگ؛ سریع، پایدار، همیشه روشن.', fi_p: 'خروجی هلسینکی؛ خانه دوم IP تو.',
+            grow: 'شبکه با تقاضا گسترش پیدا می‌کند.',
+            plans_t: 'پلن‌ها', plans_s: 'سه پلن، یک IP ثابت؛ قیمت‌ها فقط تتری.',
+            dur_note: 'دوره‌های طولانی‌تر ارزان‌ترن: <b>۳ ماهه ۵٪-</b> · <b>۶ ماهه ۱۰٪-</b>',
+            m1: '۱ ماهه', m2: '۲ ماهه', m3: '۳ ماهه', m6: '۶ ماهه',
+            gb: 'گیگ', per_month: '/ ماه',
+            allow_a: '۱۰۰ گیگ حجم ماهانه', allow_b: '۳۰۰ گیگ حجم ماهانه', allow_c: 'نامحدود · مصرف منصفانه',
+            loc_a: '۱ مکان همزمان', loc_b: '۲ مکان همزمان', loc_c: '۲ مکان همزمان',
+            loc_note: 'مکان یعنی یه خونه یا یه محل کار — همه دستگاه‌هایی که به یه مودم وصلن، با هم می‌تونن استفاده کنن.',
+            plan_a: '🌑 سایه', plan_a_sub: 'مصرف روزمره و سبک', order_a: 'سفارش سایه',
+            plan_b: '👻 شبح', plan_b_sub: 'مصرف سنگین‌تر، چند دستگاه', order_b: 'سفارش شبح',
+            badge_c: 'IP اختصاصی', plan_c: '🫥 نامرئی', plan_c_sub: 'حداکثر پنهان‌کاری + آی‌پی اختصاصی', order_c: 'سفارش نامرئی',
+            period_1: 'قیمت ماهانه', period_n: 'مجموع {m} ماه، با {d}٪ تخفیف',
+            pay_t: 'پرداخت فقط با تتر (USDT)', pay_p: 'سفارش و پرداخت، هر دو داخل ربات تلگرام. ساده و تمام.',
+            how_t: 'اتصال در سه قدم',
+            s1_t: 'اپ رو نصب کن', s1_p: 'یکی از دانلودهای پایین رو بگیر.',
+            s2_t: 'لینکت رو بگیر', s2_p: 'ربات بلافاصله بعد از سفارش می‌فرسته.',
+            s3_t: 'پیست کن و وصل شو', s3_p: 'لینک رو توی اپ پیست کن و دکمه اتصال رو بزن.',
+            warn_t: 'لینک رو کپی کن، بازش نکن.', warn_p: 'داخل اپ پیستش کن؛ باز کردنش توی مرورگر هیچ فایده‌ای نداره.',
+            apps_t: 'دانلود اپ', apps_s: 'برای هر دستگاه فقط یه اپ پیشنهاد می‌دیم — همون دکمه‌ی بزرگ رو بزن.',
+            ios: '📱 آیفون', android: '🤖 اندروید', desktop: 'ویندوز و مک', windows: '🪟 ویندوز', mac: '🍎 مک',
+            pick: '✅ پیشنهاد ما', alts: 'گزینه‌های جایگزین', paste_smart: 'لینک هوشمندت رو توی همین اپ پیست کن.', paste_reg_a: 'لینک معمولیت رو توی همین اپ پیست کن — لینک هوشمند روی اندروید کار نمی‌کنه.', paste_reg: 'لینک معمولیت رو توی همین اپ پیست کن.',
+            smart: 'لینک هوشمند ✓', regular: 'لینک معمولی', regular_gh: 'لینک معمولی · گیت‌هاب', regular_win: 'لینک معمولی · ویندوز', smart_mac: 'لینک هوشمند ✓ · مک', regular_mac: 'لینک معمولی · مک',
+            guides_t: 'اپ‌ها و راهنما', guides_s: 'دستگاهت رو انتخاب کن — دانلود اپ و آموزش قدم‌به‌قدم، هر دو با یه دکمه.',
+            dl_guide: 'دانلود و آموزش', howto: 'آموزش',
+            dev_ios: 'Hiddify · لینک هوشمند', dev_android: 'Hiddify · لینک معمولی', dev_win: 'Hiddify · لینک معمولی', dev_mac: 'Hiddify · لینک معمولی',
+            awg_t: '🛡 AmneziaWG', awg_s2: 'تونل ذخیره · با فایل کانفیگ', dns_t: '🐢 تونل DNS (dnstt)', dns_s2: 'وقتی همه‌ی مسیرها بسته‌ان', xhttp_t: '🚀 XHTTP', xhttp_s2: 'مسیر CDN · اندروید و ویندوز',
+            rsv_t: '🛟 برای روز مبادا', rsv_s: 'وقتی همه مسیرهای عادی بسته‌ان، این مسیرها معمولاً هنوز کار می‌کنن. اینجا فقط آموزشه — فایل و لینک آماده موقع نیاز از پشتیبانی میاد.',
+            emerg: 'روز مبادا', emerg_win: 'روز مبادا · ویندوز',
+            cta_t: 'اول تست کن، بعد تصمیم بگیر.', cta_p: '۳۰۰ مگابایت رایگان برای ۱۲ ساعت — از ربات، بدون پرداخت.', cta_b: 'شروع از ربات تلگرام',
+            bot_link: 'ربات تلگرام D’Arcy VPN'
+          }
+        };
+        var lang = 'en';
+        var planMonths = { a: 1, b: 1, c: 1 };
+        var DISCOUNTS = { 1: 0, 2: 0, 3: 5, 6: 10 };
+        var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+        function localizeNum(s) {
+          if (lang !== 'fa') return s;
+          return String(s).replace(/[0-9]/g, function (d) { return FA_DIGITS[+d]; });
+        }
+        function fmtUSD(v) {
+          var s = (Math.round(v * 100) / 100).toString();
+          return '$' + s;
+        }
+
+        var planCards = document.querySelectorAll('.plan[data-plan]');
+
+        function applyPrices() {
+          var t = I18N[lang];
+          planCards.forEach(function (card) {
+            var key = card.getAttribute('data-plan');
+            var m = planMonths[key] || 1;
+            var d = DISCOUNTS[m] || 0;
+            card.querySelectorAll('[data-total]').forEach(function (el) {
+              var monthly = parseFloat(el.getAttribute('data-monthly'), 10);
+              el.textContent = fmtUSD(monthly * m * (1 - d / 100)) + ' USDT';
+            });
+            var label = m === 1 ? t.period_1 : t.period_n.replace('{m}', localizeNum(m)).replace('{d}', localizeNum(d));
+            card.querySelectorAll('[data-period]').forEach(function (el) { el.textContent = label; });
+            card.querySelectorAll('.plan-seg button').forEach(function (btn) {
+              btn.setAttribute('aria-pressed', btn.getAttribute('data-months') === String(m) ? 'true' : 'false');
+            });
+          });
+        }
+
+        function setLang(next) {
+          lang = next;
+          var t = I18N[lang];
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n');
+            if (t[k] != null) el.textContent = t[k];
+          });
+          document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n-html');
+            if (t[k] != null) el.innerHTML = t[k];
+          });
+          document.querySelectorAll('.lang-toggle button').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
+          });
+          applyPrices();
+          if (currentTplId && modal.classList.contains('open')) renderModal();
+        }
+
+        document.querySelectorAll('.lang-toggle button').forEach(function (btn) {
+          btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+        });
+        document.querySelectorAll('.plan-seg button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var card = btn.closest('.plan');
+            if (!card) return;
+            planMonths[card.getAttribute('data-plan')] = parseInt(btn.getAttribute('data-months'), 10);
+            applyPrices();
+          });
+        });
+        applyPrices();
+
+        /* ================= Guide modal ================= */
+        var modal = document.getElementById('modal');
+        var modalBody = document.getElementById('modal-body');
+        var modalTitle = document.getElementById('modal-title');
+        var currentTplId = null;
+        function resolveTpl(id) {
+          if (lang === 'en') {
+            var enTpl = document.getElementById(id + '-en');
+            if (enTpl) return enTpl;
+          }
+          return document.getElementById(id);
+        }
+        function renderModal() {
+          var tpl = resolveTpl(currentTplId);
+          if (!tpl) return;
+          modalTitle.textContent = tpl.getAttribute('data-title') || '';
+          modalBody.innerHTML = '';
+          modalBody.appendChild(tpl.content.cloneNode(true));
+        }
+        function openModal(id) {
+          if (!resolveTpl(id)) return;
+          currentTplId = id;
+          renderModal();
+          modal.classList.add('open');
+          document.body.classList.add('modal-open');
+          modal.scrollTop = 0;
+        }
+        function closeModal() {
+          modal.classList.remove('open');
+          document.body.classList.remove('modal-open');
+          modalBody.innerHTML = '';
+          currentTplId = null;
+        }
+        document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () { openModal(btn.getAttribute('data-open-modal')); });
+        });
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+        if (location.hash && location.hash.indexOf('#tpl-') === 0) openModal(location.hash.slice(1));
+
+        /* ================= Scroll reveal ================= */
+        var reduceMotion2 = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if ('IntersectionObserver' in window && !reduceMotion2) {
+          document.documentElement.classList.add('rv-init');
+          var revealEls = document.querySelectorAll('.reveal');
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+            });
+          }, { threshold: 0.05, rootMargin: '0px 0px 12% 0px' });
+          revealEls.forEach(function (el) { io.observe(el); });
+          window.setTimeout(function () { revealEls.forEach(function (el) { el.classList.add('in'); }); }, 2500);
+        }
+      })();
+    </script>
+  </body>
+</html>
